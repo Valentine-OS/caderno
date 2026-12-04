@@ -1,5 +1,12 @@
 [
   {
+    "data": "2026-12-03",
+    "tipo": "artigo",
+    "titulo": "Checando segurança de seus web apps com ARTEX",
+    "link": "https://www.akitaonrails.com/2026/12/03/checando-seguranca-de-seus-web-apps-com-artex/",
+    "fonte": "Fabio Akita"
+  },
+  {
     "data": "2026-11-27",
     "tipo": "artigo",
     "titulo": "Zero data retention with Enterprise Frontier Safeguards is now in beta",
