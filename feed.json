@@ -2,6 +2,13 @@
   {
     "data": "2026-12-04",
     "tipo": "artigo",
+    "titulo": "LLM Open Source Benchmark: Qwen 4 35B, o novo campeão",
+    "link": "https://www.akitaonrails.com/2026/12/04/llm-open-source-benchmark-qwen-4-35b-o-novo-campeao/",
+    "fonte": "Fabio Akita"
+  },
+  {
+    "data": "2026-12-04",
+    "tipo": "artigo",
     "titulo": "Inside OpenAI’s agentic software factory",
     "link": "https://newsletter.pragmaticengineer.com/p/openai-software-factory",
     "fonte": "Gergely Orosz"
