@@ -1,5 +1,12 @@
 [
   {
+    "data": "2026-12-04",
+    "tipo": "artigo",
+    "titulo": "Inside OpenAI’s agentic software factory",
+    "link": "https://newsletter.pragmaticengineer.com/p/openai-software-factory",
+    "fonte": "Gergely Orosz"
+  },
+  {
     "data": "2026-12-03",
     "tipo": "artigo",
     "titulo": "Checando segurança de seus web apps com ARTEX",
