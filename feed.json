@@ -2,6 +2,13 @@
   {
     "data": "2026-12-05",
     "tipo": "artigo",
+    "titulo": "Technology Radar | Guide to technology landscape",
+    "link": "https://www.thoughtworks.com/radar",
+    "fonte": "Thoughtworks"
+  },
+  {
+    "data": "2026-12-05",
+    "tipo": "artigo",
     "titulo": "llm-wiki",
     "link": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
     "fonte": "Andrej Karpathy"
