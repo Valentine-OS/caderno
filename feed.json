@@ -1,5 +1,12 @@
 [
   {
+    "data": "2026-12-05",
+    "tipo": "artigo",
+    "titulo": "llm-wiki",
+    "link": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+    "fonte": "Andrej Karpathy"
+  },
+  {
     "data": "2026-12-04",
     "tipo": "artigo",
     "titulo": "LLM Open Source Benchmark: Qwen 4 35B, o novo campeão",
