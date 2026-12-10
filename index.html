@@ -3,87 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>caderno.</title>
+<title>lurzzo.</title>
 <meta name="description" content="O que ando estudando, lendo, ouvindo, escrevendo e construindo. Em público.">
+<meta name="theme-color" content="#0d0e0f">
 <link rel="alternate" type="application/rss+xml" title="caderno." href="feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="caderno.css">
+<link rel="preload" href="fontes/Anton-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="novo.css">
+<script>
+  // Decide antes da primeira pintura se a tela de carga aparece: só na primeira visita da sessão,
+  // nunca com "reduzir movimento", nunca quando o endereço já aponta para uma folha ou para o hangar.
+  (function () {
+    var visto = false;
+    try { visto = sessionStorage.getItem('caderno-carga') === '1'; } catch (e) {}
+    var direto = /^#(ler\/|hangar|bancada)/.test(location.hash);
+    var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!visto && !direto && !calmo) document.documentElement.classList.add('com-carga');
+  })();
+</script>
 </head>
 <body>
 <div class="moldura" aria-hidden="true"></div>
 
-<!-- pontas de seta usadas pelos desenhos -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <marker id="ponta" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 1 L7.5 4 L0 7" fill="none" stroke="#eef4fb" stroke-width="1"/>
-    </marker>
-    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#eef4fb"/>
-    </marker>
-  </defs>
-</svg>
+<!-- ============ tela de carga ============ -->
+<div id="carga" aria-hidden="true">
+  <div class="c-topo"><span>lurzzo / caderno.</span><span>[abrindo o diário]</span></div>
+  <section class="c-palco">
+    <p class="c-lema">O que ando estudando, lendo, ouvindo, escrevendo e construindo. <b>Em público.</b> Só entra o que foi terminado.</p>
+    <div class="c-selo">Aprendiz nº 01<br>Diário nº 01 · <span id="c-ano">2026</span><br>Revisão <span id="c-rev">—</span></div>
+    <img class="c-figura" src="desenhos/aprendiz-armilar-osso.svg" alt="">
+    <div class="c-marca" aria-label="Lurzzo."><span style="--i:0">L</span><span style="--i:1">u</span><span style="--i:2">r</span><span style="--i:3">z</span><span style="--i:4">z</span><span style="--i:5">o</span><span style="--i:6">.</span></div>
+  </section>
+  <div class="c-tab" id="c-tab">
+    <div class="c-cab">nº</div><div class="c-cab">data</div><div class="c-cab">título</div><div class="c-cab">fonte</div><div class="c-cab">tipo</div>
+  </div>
+  <div class="c-status">lendo feed.json · <b id="c-n">000</b> entradas</div>
+  <button type="button" class="c-pular" id="c-pular">pular →</button>
+</div>
 
+<!-- ============ a prancha ============ -->
 <div class="pagina">
-  <header>
-    <div class="marca">caderno.</div>
-    <nav><span class="mono">Folha 01 · estudo em público</span><button type="button" class="mono hangar-link" id="abrir-hangar" hidden>Hangar · <span id="hangar-n">0</span></button><a class="mono" href="feed.xml">RSS ↗</a></nav>
+  <header class="topo">
+    <h1 class="marca">Lurzzo.</h1>
+    <span class="mono legenda-topo" id="legenda-topo">Diário do aprendiz · estudo em público</span>
+    <nav class="mono">
+      <button type="button" class="link" id="abrir-hangar" hidden>[bancada <span id="hangar-n">0</span>]</button>
+      <a href="feed.xml">[rss ↗]</a>
+    </nav>
   </header>
 
   <div class="corpo">
     <aside class="lado">
-      <svg class="carro desenha revela-baixo" id="carro" viewBox="256 -394 300 414" role="img" aria-label="Desenho técnico de um F-16 visto de cima, de domínio público, com cinco peças numeradas que servem de filtro do feed">
-        <g class="pd" id="jato-pd" transform="rotate(-90)"></g>
-        <g class="depois">
-          <!-- cotas -->
-          <path class="fino" d="M258 -381 H372 M258 -28 H340 M278 -118 V8 M495 -118 V8"/>
-          <line class="fino" x1="265" y1="-381" x2="265" y2="-28" marker-start="url(#ponta)" marker-end="url(#ponta)"/>
-          <text transform="translate(275 -205) rotate(-90)" text-anchor="middle">15,06 m</text>
-          <line class="fino" x1="278" y1="0" x2="495" y2="0" marker-start="url(#ponta)" marker-end="url(#ponta)"/>
-          <text x="386" y="14" text-anchor="middle">9,96 m</text>
-        </g>
-        <!-- chamadas: cada peça é um tipo do feed -->
-        <g class="chamada" data-tipo="curso"><line class="fino" x1="385" y1="-381" x2="540" y2="-372"/><circle cx="540" cy="-372" r="8"/><text x="540" y="-369">1</text></g>
-        <g class="chamada" data-tipo="podcast"><line class="fino" x1="392" y1="-283" x2="540" y2="-292"/><circle cx="540" cy="-292" r="8"/><text x="540" y="-289">2</text></g>
-        <g class="chamada" data-tipo="artigo"><line class="fino" x1="402" y1="-216" x2="540" y2="-215"/><circle cx="540" cy="-215" r="8"/><text x="540" y="-212">3</text></g>
-        <g class="chamada" data-tipo="escrito"><line class="fino" x1="463" y1="-135" x2="540" y2="-135"/><circle cx="540" cy="-135" r="8"/><text x="540" y="-132">4</text></g>
-        <g class="chamada" data-tipo="projeto"><line class="fino" x1="434" y1="-54" x2="540" y2="-55"/><circle cx="540" cy="-55" r="8"/><text x="540" y="-52">5</text></g>
-      </svg>
-      <div class="mono legenda">Fig. 01 · F-16 · vista superior</div>
-      <div class="filtros">
-        <div class="pecas" id="pecas" role="group" aria-label="Filtrar por tipo"></div>
-      </div>
+      <figure class="prancha">
+        <svg id="prancha" viewBox="-40 0 900 1080" role="group" aria-label="Aprendiz com dois coelhos. Cada peça numerada do desenho filtra o feed por um tipo de registro.">
+          <image href="desenhos/aprendiz-coelhos-osso.svg" x="80" y="0" width="736" height="1079"/>
+          <g class="chamada" data-tipo="curso"><path class="fino" d="M330 130 L240 80 H-20"/><circle cx="-20" cy="80" r="16"/><text class="num" x="-20" y="88">1</text><text class="rot" x="10" y="60">chapéu · cursos</text></g>
+          <g class="chamada" data-tipo="podcast"><path class="fino" d="M380 810 L220 760 H-20"/><circle cx="-20" cy="760" r="16"/><text class="num" x="-20" y="768">2</text><text class="rot" x="10" y="740">pingente · podcasts</text></g>
+          <g class="chamada" data-tipo="artigo"><path class="fino" d="M660 200 H860"/><circle cx="860" cy="200" r="16"/><text class="num" x="860" y="208">3</text><text class="rot" x="845" y="180" text-anchor="end">coelho · artigos</text></g>
+          <g class="chamada" data-tipo="escrito"><path class="fino" d="M360 640 L220 520 H-20"/><circle cx="-20" cy="520" r="16"/><text class="num" x="-20" y="528">4</text><text class="rot" x="10" y="500">capa · escritos</text></g>
+          <g class="chamada" data-tipo="projeto"><path class="fino" d="M660 1050 H860"/><circle cx="860" cy="1050" r="16"/><text class="num" x="860" y="1058">5</text><text class="rot" x="845" y="1030" text-anchor="end">botas · projetos</text></g>
+        </svg>
+        <figcaption class="mono">Fig. 06 · toque numa peça para filtrar</figcaption>
+      </figure>
     </aside>
 
-    <div class="coluna">
-      <div class="chave" id="chave" role="radiogroup" aria-label="Mostrar o que foi consumido ou criado">
-        <span class="chave-trilho" aria-hidden="true"></span>
-        <button type="button" role="radio" data-grupo="">tudo</button>
-        <button type="button" role="radio" data-grupo="consumido">consumido</button>
-        <button type="button" role="radio" data-grupo="criado">criado</button>
+    <main class="coluna">
+      <div class="barra">
+        <div class="chave" id="chave" role="radiogroup" aria-label="Mostrar o que foi consumido ou criado">
+          <button type="button" role="radio" data-grupo="">tudo</button>
+          <button type="button" role="radio" data-grupo="consumido">consumido</button>
+          <button type="button" role="radio" data-grupo="criado">criado</button>
+        </div>
+        <span class="mono" id="estado">—</span>
       </div>
-      <main id="feed" aria-live="polite"><div class="vazio">Carregando o feed…</div></main>
-    </div>
-  </div>
+      <div class="tabela" id="feed" aria-live="polite"><div class="vazio">Carregando o feed…</div></div>
 
-  <footer>
-    <table class="carimbo">
-      <caption>caderno.</caption>
-      <tr><th>Autor</th><td>lurzzo</td></tr>
-      <tr><th>Conteúdo</th><td>estudo em público</td></tr>
-      <tr><th>Código</th><td>feito com IA · Claude</td></tr>
-      <tr><th>Traços</th><td>USAF e NASA · domínio público</td></tr>
-      <tr><th>Revisão</th><td id="revisao">—</td></tr>
-    </table>
-  </footer>
+      <table class="carimbo">
+        <caption class="mono">caderno.</caption>
+        <tr><th>Autor</th><td>lurzzo</td></tr>
+        <tr><th>Conteúdo</th><td>estudo em público</td></tr>
+        <tr><th>Traço</th><td>aprendizes</td></tr>
+        <tr><th>Revisão</th><td id="revisao">—</td></tr>
+      </table>
+    </main>
+  </div>
 </div>
 
-<dialog class="diario" id="diario" aria-labelledby="diario-titulo"><div class="folha" id="folha"></div></dialog>
-<dialog class="diario" id="hangar" aria-labelledby="hangar-titulo"><div class="folha" id="folha-hangar"></div></dialog>
+<dialog class="ficha" id="diario" aria-labelledby="diario-titulo"><div class="folha" id="folha"></div></dialog>
 
-<script src="desenhos/desenhos.js"></script>
-<script src="caderno.js"></script>
+<script src="novo.js"></script>
 </body>
 </html>
