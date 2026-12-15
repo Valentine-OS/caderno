@@ -103,7 +103,7 @@ const carga = {
     let k = 0;
     const passo = Math.max(30, Math.min(280, 2000 / Math.max(1, total)));
     setTimeout(() => {
-      const iv = setInterval(() => { k++; $('c-n').textContent = tres(Math.min(k, total)); if (k >= total) clearInterval(iv); }, passo);
+      const iv = setInterval(() => { const n = $('c-n'); if (!n) { clearInterval(iv); return; } k++; n.textContent = tres(Math.min(k, total)); if (k >= total) clearInterval(iv); }, passo); // se pulou, a carga já saiu
     }, atraso);
     const rev = lista[0] ? lista[0].data : '';
     if (rev) { $('c-rev').textContent = dataPontos(rev).slice(0, 5); $('c-ano').textContent = rev.slice(0, 4); }
@@ -324,6 +324,12 @@ function desenharFeed() {
   feed.replaceChildren();
   const visiveis = FEED.filter(visivel);
   desenharEstado(visiveis.length);
+  if (!FEED.length && !filtro && !grupo) { // diário em branco: o almanaque e a bancada continuam no lugar
+    almanaque(feed);
+    no(feed, 'div', 'Nenhuma lição ainda.', 'vazio');
+    desenharBancada(feed);
+    return;
+  }
   if (!visiveis.length) {
     const msg = filtro ? `Nenhum registro em ${TIPOS[filtro].plural} ainda.`
       : grupo ? `Nada ${grupo} registrado ainda.` : 'Nada registrado ainda.';
@@ -502,10 +508,10 @@ carregarFeed()
   .then(entradas => {
     FEED = entradas;
     $('revisao').textContent = FEED[0] ? dataPontos(FEED[0].data) : '—';
-    if (FEED.length) { // legenda do topo: quantas lições e desde quando (a mais antiga)
-      const ini = FEED[FEED.length - 1].data;
-      $('legenda-topo').textContent = `Diário do aprendiz · ${FEED.length} ${FEED.length === 1 ? 'lição' : 'lições'} · desde ${MES_CURTO[Number(ini.slice(5, 7)) - 1]} ${ini.slice(0, 4)}`;
-    }
+    // legenda do topo: quantas lições e, se houver alguma, desde quando (a mais antiga)
+    const ini = FEED.length ? FEED[FEED.length - 1].data : '';
+    $('legenda-topo').textContent = `Diário do aprendiz · ${FEED.length} ${FEED.length === 1 ? 'lição' : 'lições'}`
+      + (ini ? ` · desde ${MES_CURTO[Number(ini.slice(5, 7)) - 1]} ${ini.slice(0, 4)}` : '');
     carga.preencher(FEED);
     desenhar();
     abrirDoEndereco();
