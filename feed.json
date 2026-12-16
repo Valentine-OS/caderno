@@ -1,6 +1,13 @@
 [
   {
     "data": "2026-12-16",
+    "tipo": "curso",
+    "titulo": "Agentic Development - Cultura IA-First",
+    "link": "https://www.techleads.club/c/expert-agentic-development",
+    "fonte": "Tech Leads club"
+  },
+  {
+    "data": "2026-12-16",
     "tipo": "artigo",
     "titulo": "Retrieval-Augmented Discovery: do contexto fragmentado à decisão arquitetural",
     "link": "https://www.techleads.club/c/aulas-da-comunidade/retrieval-augmented-discovery-do-contexto-fragmentado-a-decisao-arquitetural",
