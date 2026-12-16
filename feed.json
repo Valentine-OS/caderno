@@ -1,6 +1,13 @@
 [
   {
     "data": "2026-12-16",
+    "tipo": "artigo",
+    "titulo": "Technology Radar | Guide to technology landscape",
+    "link": "https://www.thoughtworks.com/radar",
+    "fonte": "Thoughtworks"
+  },
+  {
+    "data": "2026-12-16",
     "tipo": "curso",
     "titulo": "Agentic Development - Cultura IA-First",
     "link": "https://www.techleads.club/c/expert-agentic-development",
