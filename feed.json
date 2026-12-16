@@ -2,6 +2,13 @@
   {
     "data": "2026-12-16",
     "tipo": "artigo",
+    "titulo": "Working with AI",
+    "link": "https://www.anthropic.com/research/working-with-ai",
+    "fonte": "Anthropic"
+  },
+  {
+    "data": "2026-12-16",
+    "tipo": "artigo",
     "titulo": "Anthropic Economic Index report: Undercurrents",
     "link": "https://www.anthropic.com/research/economic-index-december-2026-report",
     "fonte": "Anthropic"
