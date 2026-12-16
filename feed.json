@@ -2,6 +2,13 @@
   {
     "data": "2026-12-16",
     "tipo": "artigo",
+    "titulo": "Retrieval-Augmented Discovery: do contexto fragmentado à decisão arquitetural",
+    "link": "https://www.techleads.club/c/aulas-da-comunidade/retrieval-augmented-discovery-do-contexto-fragmentado-a-decisao-arquitetural",
+    "fonte": "Rubens Kenji Toyohara"
+  },
+  {
+    "data": "2026-12-16",
+    "tipo": "artigo",
     "titulo": "Working with AI",
     "link": "https://www.anthropic.com/research/working-with-ai",
     "fonte": "Anthropic"
