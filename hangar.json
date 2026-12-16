@@ -1,6 +1,12 @@
 [
   {
     "data": "2026-12-16",
+    "titulo": "OpenBao",
+    "link": "https://openbao.org/",
+    "fonte": "OpenBao a Series of LF Projects, LLC"
+  },
+  {
+    "data": "2026-12-16",
     "titulo": "Dev tools, env vars, and tasks in one CLI",
     "link": "https://mise.jdx.dev/",
     "fonte": "mise-en-place"
