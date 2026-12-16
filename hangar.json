@@ -1,6 +1,12 @@
 [
   {
     "data": "2026-12-16",
+    "titulo": "Nubank para IAs",
+    "link": "https://nu-mcp.nubank.com.br/",
+    "fonte": "nu-mcp.nubank.com.br"
+  },
+  {
+    "data": "2026-12-16",
     "titulo": "OpenBao",
     "link": "https://openbao.org/",
     "fonte": "OpenBao a Series of LF Projects, LLC"
